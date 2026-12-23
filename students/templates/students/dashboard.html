@@ -1,0 +1,198 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+
+<main class="dashboard-container">
+
+    <section class="welcome-card">
+
+        <div>
+            <p>STUDENT DASHBOARD</p>
+
+            <h1>Welcome back, {{ student.username }}! 👋</h1>
+
+            <p>Ready to level up your career?</p>
+
+            <div class="stats">
+                <div>
+                    <strong>{{ total_applications }}</strong>
+                    <span>Applications</span>
+                </div>
+
+                <div>
+                    <strong>{{ shortlisted }}</strong>
+                    <span>Shortlisted</span>
+                </div>
+
+                <div>
+                    <strong>{{ total_jobs }}</strong>
+                    <span>Available Jobs</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="welcome-avatar">🎓</div>
+
+    </section>
+
+    <div class="dashboard-grid">
+
+        <!-- MY APPLICATIONS -->
+
+        <section class="panel applications-panel">
+
+            <h2>My Applications</h2>
+
+            {% for application in applications %}
+
+                <div class="application-row">
+
+                    <div>
+                        <h3>{{ application.job.title }}</h3>
+
+                        <p>{{ application.job.company }}</p>
+
+                        <small>
+                            Applied:
+                            {{ application.applied_date|date:"d M Y" }}
+                        </small>
+                    </div>
+
+                    <span class="status-badge
+                        {% if application.status == 'Shortlisted' %}
+                            shortlisted
+                        {% elif application.status == 'Rejected' %}
+                            rejected
+                        {% endif %}">
+                        {{ application.status }}
+                    </span>
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty-state">
+                    <h3>No applications yet</h3>
+                    <p>Start applying to your favourite jobs.</p>
+
+                    <a href="{% url 'jobs' %}" class="primary-btn">
+                        Browse Jobs
+                    </a>
+                </div>
+
+            {% endfor %}
+
+            <a href="{% url 'my_applications' %}" class="view-link">
+                View All Applications →
+            </a>
+
+        </section>
+
+        <!-- QUICK ACTIONS -->
+
+        <section class="panel quick-panel">
+
+            <h2>Quick Actions</h2>
+
+            <a href="{% url 'jobs' %}" class="quick-action">
+                🔍 Browse Jobs
+            </a>
+
+            <a href="{% url 'my_applications' %}" class="quick-action">
+                📋 My Applications
+            </a>
+
+            <a href="{% url 'jobs' %}" class="quick-action">
+                💼 Find Internships
+            </a>
+
+        </section>
+
+        <!-- SKILLS -->
+
+        <section class="panel skills-panel">
+
+            <h2>Skills Overview</h2>
+
+            <div class="skill">
+                <div class="skill-heading">
+                    <span>Python</span>
+                    <span>75%</span>
+                </div>
+                <div class="progress">
+                    <div style="width:75%"></div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <div class="skill-heading">
+                    <span>HTML & CSS</span>
+                    <span>85%</span>
+                </div>
+                <div class="progress">
+                    <div style="width:85%"></div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <div class="skill-heading">
+                    <span>JavaScript</span>
+                    <span>65%</span>
+                </div>
+                <div class="progress">
+                    <div style="width:65%"></div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <div class="skill-heading">
+                    <span>Django</span>
+                    <span>70%</span>
+                </div>
+                <div class="progress">
+                    <div style="width:70%"></div>
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- RECOMMENDED JOBS -->
+
+    <section class="panel recommended-panel">
+
+        <h2>Recommended Jobs</h2>
+
+        <div class="recommended-grid">
+
+            {% for job in applications|slice:":3" %}
+
+                <div class="job-mini-card">
+                    <h3>{{ job.job.title }}</h3>
+                    <p>{{ job.job.company }}</p>
+                    <span class="status-badge">{{ job.status }}</span>
+                    <a href="{% url 'my_applications' %}">
+                        View Details
+                    </a>
+                </div>
+
+            {% empty %}
+
+                <p>Explore available opportunities to get started.</p>
+
+                <a href="{% url 'jobs' %}" class="primary-btn">
+                    Find Jobs
+                </a>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</main>
+
+{% endblock %}

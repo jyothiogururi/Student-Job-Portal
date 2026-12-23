@@ -1,0 +1,61 @@
+{% extends 'students/base.html' %}
+
+{% block title %}My Applications{% endblock %}
+
+{% block content %}
+
+<main class="applications-container">
+
+    <h1>My Applications 📋</h1>
+
+    <p>Track your job application progress.</p>
+
+    {% for application in applications %}
+
+        <div class="application-card">
+
+            <div class="application-info">
+
+                <h2>{{ application.job.title }}</h2>
+
+                <h4>{{ application.job.company }}</h4>
+
+                <p>📍 {{ application.job.location }}</p>
+
+                <p>💰 {{ application.job.salary }}</p>
+
+                <small>
+                    Applied on:
+                    {{ application.applied_date|date:"d M Y" }}
+                </small>
+
+            </div>
+
+            <span class="status-badge
+                {% if application.status == 'Shortlisted' %}
+                    shortlisted
+                {% elif application.status == 'Rejected' %}
+                    rejected
+                {% endif %}">
+                {{ application.status }}
+            </span>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty-state">
+            <h2>No Applications Yet!</h2>
+
+            <p>You haven't applied for any jobs.</p>
+
+            <a href="{% url 'jobs' %}" class="primary-btn">
+                Explore Jobs
+            </a>
+        </div>
+
+    {% endfor %}
+
+</main>
+
+{% endblock %}

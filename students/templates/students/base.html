@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Student Job Portal{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+    <script src="{% static 'students/script.js' %}" defer></script>
+</head>
+<body>
+
+<header class="navbar">
+    <a href="{% url 'home' %}" class="brand">
+        <span class="brand-icon">S</span>
+        StudentPortal
+    </a>
+
+    <nav class="nav-links">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'jobs' %}">Find Jobs</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'my_applications' %}">Applications</a>
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="nav-logout">Logout</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}" class="nav-register">
+                Sign Up
+            </a>
+        {% endif %}
+    </nav>
+</header>
+
+{% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+{% block content %}
+{% endblock %}
+
+<footer>
+    <p>© 2026 Student Job Portal | Find Your Dream Career</p>
+</footer>
+
+</body>
+</html>

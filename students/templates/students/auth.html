@@ -1,0 +1,110 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Student Login | Student Portal{% endblock %}
+
+{% block content %}
+
+<section class="auth-wrapper">
+
+    <div class="auth-card">
+
+        <div class="auth-logo">🎓</div>
+
+        <h1>Welcome to Student Portal</h1>
+
+        <p class="auth-subtitle">
+            Sign up to discover internships and jobs.
+        </p>
+
+        <div class="auth-tabs">
+            <button id="signupTab"
+                    class="tab active"
+                    onclick="showAuth('signup')">
+                Sign Up
+            </button>
+
+            <button id="loginTab"
+                    class="tab"
+                    onclick="showAuth('login')">
+                Login
+            </button>
+        </div>
+
+        <!-- SIGNUP FORM -->
+
+        <form id="signupForm"
+              method="POST"
+              action="{% url 'register' %}">
+
+            {% csrf_token %}
+
+            <input type="text"
+                   name="username"
+                   placeholder="Username"
+                   required>
+
+            <input type="email"
+                   name="email"
+                   placeholder="Email Address"
+                   required>
+
+            <input type="password"
+                   name="password"
+                   placeholder="Password"
+                   minlength="8"
+                   required>
+
+            <input type="password"
+                   name="confirm_password"
+                   placeholder="Confirm Password"
+                   minlength="8"
+                   required>
+
+            <button type="submit" class="auth-submit">
+                STUDENT SIGN UP
+            </button>
+
+        </form>
+
+        <!-- LOGIN FORM -->
+
+        <form id="loginForm"
+              method="POST"
+              action="{% url 'login' %}"
+              hidden>
+
+            {% csrf_token %}
+
+            <input type="text"
+                   name="username"
+                   placeholder="Enter Username"
+                   required>
+
+            <input type="password"
+                   name="password"
+                   placeholder="Enter Password"
+                   required>
+
+            <button type="submit" class="auth-submit">
+                LOGIN
+            </button>
+
+        </form>
+
+        <p class="auth-note">
+            Start building your career with us!
+        </p>
+
+    </div>
+
+</section>
+
+<script>
+    const mode = window.location.pathname;
+
+    if (mode.includes('/login/')) {
+        showAuth('login');
+    }
+</script>
+
+{% endblock %}
