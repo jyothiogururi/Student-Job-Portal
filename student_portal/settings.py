@@ -23,9 +23,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-(hmit*et*86@uhi_pbnai#t&f!_z9ku5ekq%qd8r(5!2mt6u6m'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['student-job-portal-ihjb.onrender.com', 'localhost', '127.0.0.1']
 
 
 # Application definition
